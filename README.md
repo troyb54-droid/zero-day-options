@@ -1,25 +1,35 @@
-# CODING AGENTS: READ THIS FIRST
+# zero-day-options
 
-This is a **handoff bundle** from Claude Design (claude.ai/design).
+Investing strategy after a market selloff — a solo-trader **0DTE index-options
+workbench**, built as an installable PWA.
 
-A user mocked up designs in HTML/CSS/JS using an AI design tool, then exported this bundle so a coding agent can implement the designs for real.
+When an index sells off >1% intraday, the app checks how every similar day since
+2010 resolved the next session, turns that hit-rate into a plain-language verdict
+(**take the trade / size down / skip**), and then helps stage, track, and journal
+the position.
 
-## What you should do — IMPORTANT
+## Repository layout
 
-**Read the chat transcripts first.** There are 1 chat transcript(s) in `chats/`. The transcripts show the full back-and-forth between the user and the design assistant — they tell you **what the user actually wants** and **where they landed** after iterating. Don't skip them. The final HTML files are the output, but the chat is where the intent lives.
+| Path | What it is |
+|---|---|
+| [`app/`](app/) | **The application.** React + TypeScript + Vite + Tailwind, Dexie (IndexedDB), TanStack Query, PWA. See [`app/README.md`](app/README.md) for the full architecture and run instructions. |
+| `project/` | The original Claude Design handoff bundle — HTML/CSS prototypes the app was implemented from. |
+| `chats/` | Design conversation transcripts (intent / decisions). |
 
-**Read `project/Wireframes.html` in full.** The user had this file open when they triggered the handoff, so it's almost certainly the primary design they want built. Read it top to bottom — don't skim. Then **follow its imports**: open every file it pulls in (shared components, CSS, scripts) so you understand how the pieces fit together before you start implementing.
+## Quick start
 
-**If anything is ambiguous, ask the user to confirm before you start implementing.** It's much cheaper to clarify scope up front than to build the wrong thing.
+```bash
+cd app
+npm install
+npm run dev      # http://localhost:5173
+npm test         # 27 unit + render tests
+npm run build    # production build + service worker
+```
 
-## About the design files
+## Status
 
-The design medium is **HTML/CSS/JS** — these are prototypes, not production code. Your job is to **recreate them pixel-perfectly** in whatever technology makes sense for the target codebase (React, Vue, native, whatever fits). Match the visual output; don't copy the prototype's internal structure unless it happens to fit.
-
-**Don't render these files in a browser or take screenshots unless the user asks you to.** Everything you need — dimensions, colors, layout rules — is spelled out in the source. Read the HTML and CSS directly; a screenshot won't tell you anything they don't.
-
-## Bundle contents
-
-- `README.md` — this file
-- `chats/` — conversation transcripts (read these!)
-- `project/` — the `Zero Day Index Strategy Framework` project files (HTML prototypes, assets, components)
+v1 scope is implemented and tested: cockpit verdict band (green / yellow / red /
+watching), self-managed stage ticket, live position with 10s polling, closed +
+journal, history ledger, and settings. The rule engine runs against bundled
+historical fixtures by default and against the live Yahoo Finance feed wherever
+network egress allows (toggle in Settings → data feed).
