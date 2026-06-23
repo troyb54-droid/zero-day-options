@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Zero Day Index Strategy · Wireframes</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles/wireframe.css" />
+<style>
+  html, body { margin: 0; padding: 0; background: #f0eee9; font-family: "Kalam", cursive; }
+  body[data-theme="dark"] { background: #14130f; }
+  body[data-theme="dark"] .design-canvas { background: #14130f !important; }
+</style>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel" src="design-canvas.jsx"></script>
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+<script type="text/babel" src="directions/cockpit.jsx"></script>
+<script type="text/babel" src="directions/cockpit-deep.jsx"></script>
+<script type="text/babel" src="directions/a1-variants.jsx"></script>
+<script type="text/babel" src="directions/v2-variants.jsx"></script>
+<script type="text/babel" src="directions/w1-mobile-t2.jsx"></script>
+<script type="text/babel" src="directions/empty-states.jsx"></script>
+<script type="text/babel" src="directions/watching.jsx"></script>
+<script type="text/babel" src="directions/history.jsx"></script>
+<script type="text/babel" src="directions/history-v2.jsx"></script>
+<script type="text/babel" src="ios-frame.jsx"></script>
+<script type="text/babel" src="directions/onboarding.jsx"></script>
+<script type="text/babel" src="directions/mobile.jsx"></script>
+<script type="text/babel" src="directions/ledger.jsx"></script>
+<script type="text/babel" src="directions/weather.jsx"></script>
+<script type="text/babel" src="directions/self-managed.jsx"></script>
+<script type="text/babel" src="directions/settings.jsx"></script>
+
+<script type="text/babel" data-presets="react">
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "dark": false,
+  "showTrack2": true,
+  "exampleSignal": "green",
+  "track2Hot": false,
+  "palette": "classic",
+  "density": "comfortable",
+  "verdictCopy": "imperative",
+  "fontPair": "serif-mono"
+}/*EDITMODE-END*/;
+
+// Palette presets: each overrides the signal accent vars only.
+const PALETTES = {
+  classic: { // current
+    light: { green: "#2f7d32", greenBg: "#d6ebd5", yellow: "#b58900", yellowBg: "#f1e6b8", red: "#b3261e", redBg: "#f0d4d2" },
+    dark:  { green: "#6fb86d", greenBg: "#1f3a1f", yellow: "#d4a82a", yellowBg: "#3a3215", red: "#e57168", redBg: "#3d211e" },
+  },
+  muted: { // toned-down, more pastel
+    light: { green: "#5e8a5b", greenBg: "#e3eee0", yellow: "#a08a3b", yellowBg: "#eee5cb", red: "#a05954", redBg: "#ecdcd8" },
+    dark:  { green: "#8fb78c", greenBg: "#26342a", yellow: "#c2a058", yellowBg: "#3a3120", red: "#cf8a82", redBg: "#3a2825" },
+  },
+  bold: { // saturated, loud
+    light: { green: "#0a8f3d", greenBg: "#bce3c2", yellow: "#d99000", yellowBg: "#f5dc97", red: "#d61f12", redBg: "#f5c2bd" },
+    dark:  { green: "#3fcf6b", greenBg: "#0e3d20", yellow: "#f4b528", yellowBg: "#3d2e0a", red: "#ff6d5e", redBg: "#421912" },
+  },
+  mono: { // colorblind-safe / paper-only
+    light: { green: "#1a1a1a", greenBg: "#e8e6df", yellow: "#1a1a1a", yellowBg: "#e8e6df", red: "#1a1a1a", redBg: "#e8e6df" },
+    dark:  { green: "#f0ede5", greenBg: "#262320", yellow: "#f0ede5", yellowBg: "#262320", red: "#f0ede5", redBg: "#262320" },
+  },
+};
+
+const FONT_PAIRS = {
+  "kalam-jb":     { sans: '"Kalam", cursive',                             mono: '"JetBrains Mono", monospace' },
+  "ibm-plex":     { sans: '"IBM Plex Sans", system-ui, sans-serif',       mono: '"IBM Plex Mono", monospace' },
+  "system":       { sans: 'system-ui, -apple-system, sans-serif',         mono: 'ui-monospace, Menlo, monospace' },
+  "serif-mono":   { sans: '"Newsreader", Georgia, serif',                 mono: '"JetBrains Mono", monospace' },
+};
+
+const VERDICT_COPY = {
+  imperative: { green: "TAKE THE TRADE",     yellow: "DECENT — SIZE DOWN", red: "SKIP IT",    sit: "SIT IT OUT" },
+  formal:     { green: "ENTER LONG",          yellow: "REDUCED EXPOSURE",   red: "DO NOT ENTER", sit: "NO POSITION" },
+  vibes:      { green: "LET'S GO",            yellow: "MAYBE, SMALL",        red: "NOT TODAY",   sit: "QUIET" },
+  numeric:    { green: "82% · ENTER",         yellow: "50% · HALF SIZE",     red: "21% · SKIP", sit: "—" },
+};
+
+function App() {
+  const [t, setTweak] = useTweaks(TWEAK_DEFAULTS);
+
+  // theme attr
+  React.useEffect(() => {
+    document.body.setAttribute("data-theme", t.dark ? "dark" : "light");
+    document.querySelectorAll(".wf").forEach(el => el.setAttribute("data-theme", t.dark ? "dark" : "light"));
+  }, [t.dark]);
+
+  // palette → CSS vars on body
+  React.useEffect(() => {
+    const pal = (PALETTES[t.palette] || PALETTES.classic)[t.dark ? "dark" : "light"];
+    const root = document.body.style;
+    root.setProperty("--green", pal.green);
+    root.setProperty("--green-bg", pal.greenBg);
+    root.setProperty("--yellow", pal.yellow);
+    root.setProperty("--yellow-bg", pal.yellowBg);
+    root.setProperty("--red", pal.red);
+    root.setProperty("--red-bg", pal.redBg);
+  }, [t.palette, t.dark]);
+
+  // density
+  React.useEffect(() => {
+    const scale = t.density === "compact" ? 0.88 : t.density === "spacious" ? 1.12 : 1;
+    document.body.style.setProperty("--wf-scale", String(scale));
+  }, [t.density]);
+
+  // font pairing
+  React.useEffect(() => {
+    const fp = FONT_PAIRS[t.fontPair] || FONT_PAIRS["kalam-jb"];
+    document.body.style.setProperty("--wf-font-sans", fp.sans);
+    document.body.style.setProperty("--wf-font-mono", fp.mono);
+  }, [t.fontPair]);
+
+  // expose verdict copy globally so components can read it
+  React.useEffect(() => {
+    window.__verdictCopy = VERDICT_COPY[t.verdictCopy] || VERDICT_COPY.imperative;
+    // re-render hint
+    window.dispatchEvent(new Event("verdict-copy-change"));
+  }, [t.verdictCopy]);
+
+  const themeAttr = t.dark ? "dark" : "light";
+  const wrap = (node) => (
+    <div data-theme={themeAttr} style={{ width: "100%", height: "100%" }}>
+      {node}
+    </div>
+  );
+
+  // section jump
+  const jump = (id) => {
+    const el = document.querySelector(`[data-dc-section="${id}"]`);
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  return (
+    <>
+      <DesignCanvas>
+        <DCSection id="intro" title="Zero Day Index · Wireframes" subtitle="Three directions exploring layout, density and how Track 1 / Track 2 integrate. b&w + signal accents only.">
+          <DCArtboard id="brief" label="brief · read me first" width={520} height={620}>
+            <Brief />
+          </DCArtboard>
+        </DCSection>
+
+        <DCSection id="mobile" title="Mobile · cockpit + notifications" subtitle="Verdict-band on glass. Where the design actually lives in real life — opened on the train, glanced at between meetings.">
+          <DCArtboard id="m1" label="M1 · cockpit · GREEN morning" width={460} height={920}>
+            {wrap(<Mobile_Cockpit_Green />)}
+          </DCArtboard>
+          <DCArtboard id="m2" label="M2 · cockpit · WATCHING (mid-day)" width={460} height={920}>
+            {wrap(<Mobile_Cockpit_Watching />)}
+          </DCArtboard>
+          <DCArtboard id="m3" label="M3 · cockpit · RED (skip)" width={460} height={920}>
+            {wrap(<Mobile_Cockpit_Red />)}
+          </DCArtboard>
+          <DCArtboard id="m4" label="M4 · lock-screen notifications" width={460} height={920}>
+            {wrap(<Mobile_Notifications />)}
+          </DCArtboard>
+          <DCArtboard id="m5" label="M5 · notif tapped → verdict detail" width={460} height={920}>
+            {wrap(<Mobile_NotifDetail />)}
+          </DCArtboard>
+        </DCSection>
+
+        <DCSection id="onboarding" title="Onboarding · 3 directions" subtitle="Conversational Q&A · warmer voice · same wireframe aesthetic. Welcome screen shared across all three.">
+          <DCArtboard id="o-welcome" label="Welcome · shared starting screen" width={920} height={620}>
+            {wrap(<Onboard_Welcome />)}
+          </DCArtboard>
+          <DCArtboard id="o1" label="O1 · transcript · chat log" width={780} height={780}>
+            {wrap(<Onboard_Transcript />)}
+          </DCArtboard>
+          <DCArtboard id="o2" label="O2 · stage · one question per screen" width={1080} height={720}>
+            {wrap(<Onboard_Stage />)}
+          </DCArtboard>
+          <DCArtboard id="o3" label="O3 · split · profile assembles live" width={1080} height={720}>
+            {wrap(<Onboard_Split />)}
+          </DCArtboard>
+        </DCSection>
+
+        <DCSection id="history-v2" title="H1 v2 · expand + cohort sidebar" subtitle="Click any row to expand. Filter pills update the right rail in place. The ledger becomes a workspace.">
+          <DCArtboard id="h1-v2" label="H1 v2 · ledger as workspace" width={1280} height={920}>
+            {wrap(<History_Ledger_V2 />)}
+          </DCArtboard>
+        </DCSection>
+
+        <DCSection id="history" title="History journal · 3 directions" subtitle="Where the learning loop actually lives. Three takes on how the verdict-band DNA scales to a list.">
+          <DCArtboard id="h-ledger" label="H1 · ledger (dense rows)" width={1080} height={680}>
+            {wrap(<History_Ledger />)}
+          </DCArtboard>
+          <DCArtboard id="h-cards" label="H2 · verdict-band cards" width={1080} height={780}>
+            {wrap(<History_Cards />)}
+          </DCArtboard>
+          <DCArtboard id="h-timeline" label="H3 · calendar + cohort patterns" width={1080} height={780}>
+            {wrap(<History_Timeline />)}
+          </DCArtboard>
+        </DCSection>
+
+        <DCSection id="w1-watching" title="W1 · watching mode + crossover" subtitle="E2 wired in as a 4th state of the canonical cockpit. Plus the live transition when threshold is hit.">
+          <DCArtboard id="w1-watch" label="W1 · watching · approaching threshold" width={920} height={620}>
+            {wrap(<V2_Watching showTrack2={t.showTrack2} />)}
+          </DCArtboard>
+          <DCArtboard id="w1-crossover" label="watching → ready · auto-looping" width={920} height={680}>
+            {wrap(<V2_Crossover showTrack2={t.showTrack2} />)}
+          </DCArtboard>
+          <DCArtboard id="w1-cross-1" label="t-0 · approaching" width={920} height={620}>
+            {wrap(<V2_Crossover showTrack2={t.showTrack2} frame={0} />)}
+          </DCArtboard>
+          <DCArtboard id="w1-cross-2" label="t+0.4s · crossing flash" width={920} height={620}>
+            {wrap(<V2_Crossover showTrack2={t.showTrack2} frame={1} />)}
+          </DCArtboard>
+          <DCArtboard id="w1-cross-3" label="t+1.2s · resolved · TAKE THE TRADE" width={920} height={620}>
+            {wrap(<V2_Crossover showTrack2={t.showTrack2} frame={2} />)}
+          </DCArtboard>
+        </DCSection>
+
+        <DCSection id="empty" title="W1 · no-signal states · 3 treatments" subtitle="What the cockpit shows when there's no setup today. Same DNA — verdict band reframed.">
+          <DCArtboard id="e-quiet" label="E1 · quiet (no setup)" width={920} height={580}>
+            {wrap(<E_Quiet showTrack2={t.showTrack2} />)}
+          </DCArtboard>
+          <DCArtboard id="e-watch" label="E2 · watch (approaching threshold)" width={920} height={620}>
+            {wrap(<E_Watch showTrack2={t.showTrack2} />)}
+          </DCArtboard>
+          <DCArtboard id="e-reflect" label="E3 · reflect (use the time)" width={920} height={620}>
+            {wrap(<E_Reflect showTrack2={t.showTrack2} />)}
+          </DCArtboard>
+        </DCSection>
+
+        <DCSection id="w1-mobile" title="W1 · mobile · push tapped" subtitle="Verdict band carries to phone — same DNA, scaled for thumb.">
+          <DCArtboard id="m-green" label="green" width={340} height={680}>
+            {wrap(<W1Mobile signal="green" />)}
+          </DCArtboard>
+          <DCArtboard id="m-yellow" label="yellow" width={340} height={680}>
+            {wrap(<W1Mobile signal="yellow" />)}
+          </DCArtboard>
+          <DCArtboard id="m-red" label="red" width={340} height={680}>
+            {wrap(<W1Mobile signal="red" />)}
+          </DCArtboard>
+        </DCSection>
+
+        <DCSection id="t2-conflict" title="Track 2 conflict · 3 treatments" subtitle="Track 1 says GREEN. Track 2 sees FED in 22m + CPI tomorrow. Three ways the verdict band handles disagreement.">
+          <DCArtboard id="c1" label="C1 · warn band (verdict + caution stripe)" width={920} height={620}>
+            {wrap(<T2_WarnBand showTrack2={t.showTrack2} />)}
+          </DCArtboard>
+          <DCArtboard id="c2" label="C2 · split verdict (track 1 vs track 2)" width={920} height={620}>
+            {wrap(<T2_SplitVerdict showTrack2={t.showTrack2} />)}
+          </DCArtboard>
+          <DCArtboard id="c3" label="C3 · contested (track 2 overrides)" width={920} height={620}>
+            {wrap(<T2_Contested showTrack2={t.showTrack2} />)}
+          </DCArtboard>
+        </DCSection>
+
+        <DCSection id="v2-deep" title="W1 · canonical cockpit + sub-variants" subtitle="W1 with optional C1 caution stripe (toggle Track 2 hot). Other framing variants below.">
+          <DCArtboard id="w1-canonical" label={`W1 · canonical · track 2 ${t.track2Hot ? "HOT (C1 stripe)" : "quiet"}`} width={920} height={t.track2Hot ? 680 : 620}>
+            {wrap(<V2_Original signal={t.exampleSignal} showTrack2={t.showTrack2} track2Hot={t.track2Hot} />)}
+          </DCArtboard>
+          <DCArtboard id="w1-hot-ref" label="W1 · always-hot reference" width={920} height={680}>
+            {wrap(<V2_Original signal={t.exampleSignal} showTrack2={t.showTrack2} track2Hot={true} />)}
+          </DCArtboard>
+          <DCArtboard id="w2" label="W2 · corner tab" width={920} height={620}>
+            {wrap(<V2_CornerTab signal={t.exampleSignal} showTrack2={t.showTrack2} />)}
+          </DCArtboard>
+          <DCArtboard id="w3" label="W3 · stamped" width={920} height={620}>
+            {wrap(<V2_Stamped signal={t.exampleSignal} showTrack2={t.showTrack2} />)}
+          </DCArtboard>
+          <DCArtboard id="w4" label="W4 · card on card" width={920} height={620}>
+            {wrap(<V2_CardOnCard signal={t.exampleSignal} showTrack2={t.showTrack2} />)}
+          </DCArtboard>
+          <DCArtboard id="w5" label="W5 · inset rule" width={920} height={620}>
+            {wrap(<V2_InsetRule signal={t.exampleSignal} showTrack2={t.showTrack2} />)}
+          </DCArtboard>
+        </DCSection>
+
+        <DCSection id="a1-deep" title="A1 · verdict-first · 5 treatments" subtitle="Same DNA — signal-tinted bg + huge verdict. Five intensities of how loud, how minimal, how the tint is expressed.">
+          <DCArtboard id="v1" label="V1 · full bleed (original)" width={920} height={620}>
+            {wrap(<A1_FullBleed signal={t.exampleSignal} showTrack2={t.showTrack2} />)}
+          </DCArtboard>
+          <DCArtboard id="v2" label="V2 · tinted panel" width={920} height={620}>
+            {wrap(<A1_TintedPanel signal={t.exampleSignal} showTrack2={t.showTrack2} />)}
+          </DCArtboard>
+          <DCArtboard id="v3" label="V3 · side stripe (minimal)" width={920} height={620}>
+            {wrap(<A1_SideStripe signal={t.exampleSignal} showTrack2={t.showTrack2} />)}
+          </DCArtboard>
+          <DCArtboard id="v4" label="V4 · billboard (extreme)" width={920} height={620}>
+            {wrap(<A1_Billboard signal={t.exampleSignal} showTrack2={t.showTrack2} />)}
+          </DCArtboard>
+          <DCArtboard id="v5" label="V5 · split · verdict + receipt" width={920} height={620}>
+            {wrap(<A1_Split signal={t.exampleSignal} showTrack2={t.showTrack2} />)}
+          </DCArtboard>
+        </DCSection>
+
+        <DCSection id="cockpit-hero" title="A · Cockpit · other hero treatments" subtitle="For comparison — dial cluster and narrative directions.">
+          <DCArtboard id="a1" label="A1 · verdict-first (orig)" width={920} height={620}>
+            {wrap(<CockpitHeroVerdict signal={t.exampleSignal} showTrack2={t.showTrack2} />)}
+          </DCArtboard>
+          <DCArtboard id="a2" label="A2 · dial cluster" width={920} height={620}>
+            {wrap(<CockpitHeroDials signal={t.exampleSignal} showTrack2={t.showTrack2} />)}
+          </DCArtboard>
+          <DCArtboard id="a3" label="A3 · narrative" width={920} height={620}>
+            {wrap(<CockpitHeroNarrative signal={t.exampleSignal} showTrack2={t.showTrack2} />)}
+          </DCArtboard>
+          <DCArtboard id="original" label="original · for reference" width={920} height={620}>
+            {wrap(<CockpitDesktop signal={t.exampleSignal} showTrack2={t.showTrack2} />)}
+          </DCArtboard>
+        </DCSection>
+
+        <DCSection id="cockpit-flow" title="A · Cockpit · the rest of the flow" subtitle="Stage trade → trade is live → trade closes → learning loop updates the next prediction">
+          <DCArtboard id="stage" label="stage trade · strike + sizing + exits" width={1000} height={700}>
+            {wrap(<CockpitStage signal={t.exampleSignal} />)}
+          </DCArtboard>
+          <DCArtboard id="closed" label="closed trade · learning loop" width={1000} height={680}>
+            {wrap(<CockpitClosed />)}
+          </DCArtboard>
+          <DCArtboard id="mobile" label="mobile · push alert" width={340} height={620}>
+            {wrap(<CockpitMobile signal={t.exampleSignal} />)}
+          </DCArtboard>
+          <DCArtboard id="backtest" label="backtest · one at a time" width={780} height={520}>
+            {wrap(<CockpitBacktest />)}
+          </DCArtboard>
+        </DCSection>
+
+        <DCSection id="self-managed" title="Self-managed execution · 3 screens" subtitle="No broker handoff. App produces a copy-paste ticket → babysits the live position with an exit ladder → captures your fills + journal on close.">
+          <DCArtboard id="sm-ticket" label="1 · stage ticket · copy + paste" width={1100} height={760}>
+            {wrap(<SelfManagedTicket signal={t.exampleSignal} />)}
+          </DCArtboard>
+          <DCArtboard id="sm-live" label="2 · live position · exit-ladder coach" width={1100} height={760}>
+            {wrap(<SelfManagedLive />)}
+          </DCArtboard>
+          <DCArtboard id="sm-closed" label="3 · closed · self-logged + journal" width={1100} height={780}>
+            {wrap(<SelfManagedClosed />)}
+          </DCArtboard>
+        </DCSection>
+
+        <DCSection id="settings" title="Settings · overrides" subtitle="Power-user surface. Indices watched, sizing, override rules (the C1 source), alerts, quiet hours. Same verdict-band DNA.">
+          <DCArtboard id="settings" label="settings · full screen" width={1180} height={920}>
+            {wrap(<SettingsScreen />)}
+          </DCArtboard>
+        </DCSection>
+
+        <DCSection id="ledger" title="B · Ledger" subtitle="Data-first · dense · every setup as a row · scannable like a trader's logbook">
+          <DCArtboard id="desktop" label="desktop · live ledger" width={1100} height={760}>
+            {wrap(<LedgerDesktop showTrack2={t.showTrack2} />)}
+          </DCArtboard>
+          <DCArtboard id="mobile" label="mobile · scannable list" width={340} height={620}>
+            {wrap(<LedgerMobile />)}
+          </DCArtboard>
+          <DCArtboard id="backtest" label="backtest · cohort filters" width={920} height={620}>
+            {wrap(<LedgerBacktest />)}
+          </DCArtboard>
+        </DCSection>
+
+        <DCSection id="weather" title="C · Weather Station" subtitle="Novel metaphor · pressure timeline · signals as fronts moving across the horizon">
+          <DCArtboard id="desktop" label="desktop · forecast" width={920} height={780}>
+            {wrap(<WeatherDesktop signal={t.exampleSignal} showTrack2={t.showTrack2} />)}
+          </DCArtboard>
+          <DCArtboard id="mobile" label="mobile · today's forecast" width={340} height={580}>
+            {wrap(<WeatherMobile signal={t.exampleSignal} />)}
+          </DCArtboard>
+          <DCArtboard id="backtest" label="backtest · 10y climate" width={920} height={580}>
+            {wrap(<WeatherBacktest />)}
+          </DCArtboard>
+        </DCSection>
+
+        <DCSection id="next" title="next" subtitle="">
+          <DCArtboard id="notes" label="next steps" width={420} height={400}>
+            <NextSteps />
+          </DCArtboard>
+        </DCSection>
+      </DesignCanvas>
+
+      <TweaksPanel title="Tweaks">
+        <TweakSection label="Theme" />
+        <TweakToggle label="Dark mode" value={t.dark} onChange={(v) => setTweak("dark", v)} />
+        <TweakSelect label="Signal palette" value={t.palette}
+          options={[
+            {value:"classic",label:"classic"},
+            {value:"muted",label:"muted"},
+            {value:"bold",label:"bold"},
+            {value:"mono",label:"mono (b&w)"},
+          ]}
+          onChange={(v) => setTweak("palette", v)} />
+        <TweakSelect label="Type pairing" value={t.fontPair}
+          options={[
+            {value:"kalam-jb",label:"kalam + jb mono"},
+            {value:"ibm-plex",label:"ibm plex sans + mono"},
+            {value:"system",label:"system stack"},
+            {value:"serif-mono",label:"newsreader + jb mono"},
+          ]}
+          onChange={(v) => setTweak("fontPair", v)} />
+        <TweakRadio label="Density" value={t.density}
+          options={[
+            {value:"compact",label:"compact"},
+            {value:"comfortable",label:"comfy"},
+            {value:"spacious",label:"airy"},
+          ]}
+          onChange={(v) => setTweak("density", v)} />
+
+        <TweakSection label="Layout" />
+        <TweakToggle label="Show Track 2 (info layer)" value={t.showTrack2} onChange={(v) => setTweak("showTrack2", v)} />
+
+        <TweakSection label="Example setup" />
+        <TweakRadio label="Signal" value={t.exampleSignal}
+          options={[{value:"green",label:"green"},{value:"yellow",label:"yellow"},{value:"red",label:"red"}]}
+          onChange={(v) => setTweak("exampleSignal", v)} />
+        <TweakToggle label="Track 2 hot (FED in 22m)" value={t.track2Hot} onChange={(v) => setTweak("track2Hot", v)} />
+        <TweakSelect label="Verdict copy" value={t.verdictCopy}
+          options={[
+            {value:"imperative",label:"imperative (TAKE THE TRADE)"},
+            {value:"formal",label:"formal (ENTER LONG)"},
+            {value:"vibes",label:"vibes (LET'S GO)"},
+            {value:"numeric",label:"numeric (82% · ENTER)"},
+          ]}
+          onChange={(v) => setTweak("verdictCopy", v)} />
+
+        <TweakSection label="Jump to section" />
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 4 }}>
+          <TweakButton label="mobile" onClick={() => jump("mobile")} />
+          <TweakButton label="onboarding" onClick={() => jump("onboarding")} />
+          <TweakButton label="history" onClick={() => jump("history-v2")} />
+          <TweakButton label="watching" onClick={() => jump("w1-watching")} />
+          <TweakButton label="cockpit" onClick={() => jump("v2-deep")} />
+          <TweakButton label="empty states" onClick={() => jump("empty")} />
+          <TweakButton label="self-managed" onClick={() => jump("self-managed")} />
+          <TweakButton label="settings" onClick={() => jump("settings")} />
+        </div>
+      </TweaksPanel>
+    </>
+  );
+}
+
+function Brief() {
+  return (
+    <div className="wf" style={{ padding: 28 }}>
+      <div className="mono" style={{ fontSize: 10, color: "var(--ink-soft)", textTransform: "uppercase", letterSpacing: "0.1em" }}>read me first</div>
+      <div style={{ fontSize: 28, fontWeight: 700, lineHeight: 1.1, marginTop: 6 }}>Zero Day Index · 3 wireframe directions</div>
+      <div className="rule-dash" style={{ margin: "14px 0" }} />
+
+      <div style={{ fontSize: 14, lineHeight: 1.55 }}>
+        <p style={{ marginTop: 0 }}>
+          Solo trader, one connected system across <b>desktop / mobile / backtest</b>.
+          Track 1 (signals) leads. Track 2 (Fed / IV / news / earnings) sits supporting — never overrides.
+        </p>
+        <p style={{ marginTop: 0 }}>
+          <b>Now focused on direction A — Cockpit.</b> Three sub-variants of the hero card, plus the rest of the flow:
+          stage trade, closed trade + learning loop, mobile alert, backtest.
+          Ledger and Weather Station still live below for comparison.
+        </p>
+
+        <div style={{ display: "grid", gridTemplateColumns: "60px 1fr", rowGap: 8, columnGap: 10, marginTop: 10 }}>
+          <div className="mono" style={{ fontWeight: 700, fontSize: 12 }}>A1</div>
+          <div><b>Verdict-first</b> — bg tinted by signal, 84pt verdict, can read across the room.</div>
+          <div className="mono" style={{ fontWeight: 700, fontSize: 12 }}>A2</div>
+          <div><b>Dial cluster</b> — three big gauges with threshold bands carry the story.</div>
+          <div className="mono" style={{ fontWeight: 700, fontSize: 12 }}>A3</div>
+          <div><b>Narrative</b> — reads like a sentence. Verdict at the bottom, after the reasoning.</div>
+        </div>
+      </div>
+
+      <div className="rule-dash" style={{ margin: "16px 0" }} />
+      <div className="mono" style={{ fontSize: 11, color: "var(--ink-soft)" }}>tip · open Tweaks to toggle dark mode, hide Track 2, or swap the example signal between green / yellow / red.</div>
+    </div>
+  );
+}
+
+function NextSteps() {
+  return (
+    <div className="wf" style={{ padding: 22 }}>
+      <div className="mono" style={{ fontSize: 10, color: "var(--ink-soft)", textTransform: "uppercase" }}>next</div>
+      <div style={{ fontSize: 20, fontWeight: 700, marginTop: 4 }}>where to take this</div>
+      <div className="rule-dash" style={{ margin: "10px 0" }} />
+      <ol style={{ margin: 0, paddingLeft: 20, fontSize: 13, lineHeight: 1.6 }}>
+        <li>pick a favorite direction (or steal pieces — e.g. cockpit hero + ledger backtest)</li>
+        <li>flesh out the <b>stage trade</b> flow: strike picker, exit rules, position sizing</li>
+        <li>design the <b>learning loop</b> — how does each closed trade refine future predictions?</li>
+        <li>spec the <b>data ingest</b> screen (Yahoo / FRED / broker connect)</li>
+        <li>raise fidelity: pick fonts, real charting, real sample data</li>
+      </ol>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>

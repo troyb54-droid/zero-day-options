@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Zero Day Index Strategy · Wireframes (print)</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=JetBrains+Mono:wght@400;500;700&family=Newsreader:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles/wireframe.css" />
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #f0eee9;
+    font-family: var(--wf-font-sans, "Kalam", cursive);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Page chrome (screen preview) */
+  .print-shell {
+    max-width: 100%;
+    padding: 24px;
+  }
+
+  .cover {
+    padding: 40px;
+    margin-bottom: 32px;
+    background: #fff;
+    border: 1px solid var(--ink, #1a1a1a);
+    page-break-after: always;
+    break-after: page;
+  }
+  .cover h1 {
+    font-family: "Newsreader", Georgia, serif;
+    font-size: 48px;
+    line-height: 1.05;
+    margin: 0 0 12px 0;
+    font-weight: 600;
+  }
+  .cover .kicker {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--ink-soft, #555);
+    margin-bottom: 6px;
+  }
+  .cover .meta {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    color: var(--ink-soft, #555);
+    margin-top: 24px;
+    line-height: 1.7;
+  }
+  .cover .lede {
+    font-size: 16px;
+    line-height: 1.55;
+    max-width: 60ch;
+    margin-top: 16px;
+  }
+  .cover hr {
+    border: none;
+    border-top: 1px dashed var(--ink, #1a1a1a);
+    margin: 22px 0;
+  }
+  .cover .toc {
+    margin-top: 18px;
+    columns: 2;
+    column-gap: 36px;
+  }
+  .cover .toc-item {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    line-height: 1.6;
+    break-inside: avoid;
+    margin-bottom: 6px;
+  }
+  .cover .toc-item .id {
+    color: var(--ink-soft, #555);
+    margin-right: 8px;
+  }
+
+  .section-head {
+    padding: 32px 40px 18px;
+    background: #fff;
+    border: 1px solid var(--ink, #1a1a1a);
+    page-break-before: always;
+    break-before: page;
+    page-break-after: always;
+    break-after: page;
+    margin-bottom: 16px;
+  }
+  .section-head .num {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--ink-soft, #555);
+    margin-bottom: 8px;
+  }
+  .section-head h2 {
+    font-family: "Newsreader", Georgia, serif;
+    font-size: 36px;
+    line-height: 1.1;
+    margin: 0;
+    font-weight: 600;
+  }
+  .section-head .sub {
+    font-size: 15px;
+    line-height: 1.5;
+    margin-top: 10px;
+    max-width: 70ch;
+    color: var(--ink-soft, #444);
+  }
+
+  .page {
+    background: #f0eee9;
+    padding: 18px 24px 28px;
+    margin-bottom: 24px;
+    page-break-after: always;
+    break-after: page;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 10px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-soft, #555);
+  }
+  .page-header .label {
+    font-weight: 700;
+    color: var(--ink, #1a1a1a);
+  }
+  .page-header .section-tag {
+    color: var(--ink-soft, #555);
+  }
+  .artboard-frame {
+    background: #fff;
+    border: 1px solid var(--ink, #1a1a1a);
+    box-shadow: 3px 3px 0 var(--ink, #1a1a1a);
+    overflow: hidden;
+  }
+  .artboard-frame > * {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Make each artboard fit on one printed landscape page nicely.
+     We render at natural size, then scale via transform on print. */
+  .artboard-stage {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+  }
+
+  body[data-theme="dark"] {
+    background: #14130f;
+  }
+  body[data-theme="dark"] .page { background: #14130f; }
+  body[data-theme="dark"] .cover,
+  body[data-theme="dark"] .section-head,
+  body[data-theme="dark"] .artboard-frame {
+    background: #1a1814;
+    border-color: var(--ink, #f0ede5);
+    color: var(--ink, #f0ede5);
+  }
+
+  @media print {
+    @page {
+      size: 13in 10in; /* generous landscape that fits even our 1280-wide artboards */
+      margin: 0.4in;
+    }
+    html, body {
+      background: #fff !important;
+    }
+    .print-shell { padding: 0; }
+    .page {
+      background: #fff !important;
+      margin-bottom: 0;
+      padding: 0;
+    }
+    .cover, .section-head {
+      background: #fff !important;
+      box-shadow: none;
+    }
+    .artboard-frame {
+      box-shadow: none;
+    }
+    /* Hide on-screen-only loading/scaffold */
+    #loading { display: none !important; }
+  }
+
+  #loading {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f0eee9;
+    z-index: 9999;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+    color: #555;
+    letter-spacing: 0.08em;
+  }
+  #loading.hidden { display: none; }
+</style>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+<div id="loading">PREPARING PRINT VIEW…</div>
+<div id="root"></div>
+
+<!-- Stub design-canvas exports so the directions modules don't break.
+     We don't use DesignCanvas/DCSection/DCArtboard for print — we render artboards directly. -->
+<script>
+  // Provide harmless placeholders so any direction module that references them at module-eval
+  // (none should, but defensive) won't crash.
+  window.DesignCanvas = ({children}) => children;
+  window.DCSection = ({children}) => children;
+  window.DCArtboard = ({children}) => children;
+</script>
+
+<!-- Component sources, identical to Wireframes.html -->
+<script type="text/babel" src="design-canvas.jsx"></script>
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+<script type="text/babel" src="directions/cockpit.jsx"></script>
+<script type="text/babel" src="directions/cockpit-deep.jsx"></script>
+<script type="text/babel" src="directions/a1-variants.jsx"></script>
+<script type="text/babel" src="directions/v2-variants.jsx"></script>
+<script type="text/babel" src="directions/w1-mobile-t2.jsx"></script>
+<script type="text/babel" src="directions/empty-states.jsx"></script>
+<script type="text/babel" src="directions/watching.jsx"></script>
+<script type="text/babel" src="directions/history.jsx"></script>
+<script type="text/babel" src="directions/history-v2.jsx"></script>
+<script type="text/babel" src="ios-frame.jsx"></script>
+<script type="text/babel" src="directions/onboarding.jsx"></script>
+<script type="text/babel" src="directions/mobile.jsx"></script>
+<script type="text/babel" src="directions/ledger.jsx"></script>
+<script type="text/babel" src="directions/weather.jsx"></script>
+<script type="text/babel" src="directions/self-managed.jsx"></script>
+<script type="text/babel" src="directions/settings.jsx"></script>
+
+<script type="text/babel" data-presets="react">
+  // Match Wireframes.html theming defaults so artboards look identical
+  const TWEAK_DEFAULTS = {
+    dark: false,
+    showTrack2: true,
+    exampleSignal: "green",
+    track2Hot: false,
+    palette: "classic",
+    density: "comfortable",
+    verdictCopy: "imperative",
+    fontPair: "serif-mono",
+  };
+
+  const FONT_PAIRS = {
+    "kalam-jb":   { sans: '"Kalam", cursive',                       mono: '"JetBrains Mono", monospace' },
+    "ibm-plex":   { sans: '"IBM Plex Sans", system-ui, sans-serif', mono: '"IBM Plex Mono", monospace' },
+    "system":     { sans: 'system-ui, -apple-system, sans-serif',   mono: 'ui-monospace, Menlo, monospace' },
+    "serif-mono": { sans: '"Newsreader", Georgia, serif',           mono: '"JetBrains Mono", monospace' },
+  };
+
+  const VERDICT_COPY = {
+    imperative: { green: "TAKE THE TRADE",  yellow: "DECENT — SIZE DOWN", red: "SKIP IT",     sit: "SIT IT OUT" },
+    formal:     { green: "ENTER LONG",       yellow: "REDUCED EXPOSURE",   red: "DO NOT ENTER", sit: "NO POSITION" },
+    vibes:      { green: "LET'S GO",         yellow: "MAYBE, SMALL",        red: "NOT TODAY",    sit: "QUIET" },
+    numeric:    { green: "82% · ENTER",      yellow: "50% · HALF SIZE",     red: "21% · SKIP",   sit: "—" },
+  };
+
+  // Apply theme tokens to body once (no Tweaks UI in print)
+  (function applyTheme() {
+    const t = TWEAK_DEFAULTS;
+    document.body.setAttribute("data-theme", t.dark ? "dark" : "light");
+    const fp = FONT_PAIRS[t.fontPair];
+    document.body.style.setProperty("--wf-font-sans", fp.sans);
+    document.body.style.setProperty("--wf-font-mono", fp.mono);
+    const scale = t.density === "compact" ? 0.88 : t.density === "spacious" ? 1.12 : 1;
+    document.body.style.setProperty("--wf-scale", String(scale));
+    window.__verdictCopy = VERDICT_COPY[t.verdictCopy];
+  })();
+
+  // ---- Artboard manifest (mirrors Wireframes.html, in print order) ----
+  // Each entry: { id, label, w, h, render }
+  const t = TWEAK_DEFAULTS;
+
+  const SECTIONS = [
+    {
+      id: "intro",
+      title: "Zero Day Index · Wireframes",
+      sub: "Three directions exploring layout, density and how Track 1 / Track 2 integrate. b&w + signal accents only.",
+      artboards: [
+        { id: "brief",   label: "brief · read me first",   w: 520, h: 620, render: () => <Brief /> },
+      ],
+    },
+    {
+      id: "mobile",
+      title: "Mobile · cockpit + notifications",
+      sub: "Verdict-band on glass. Where the design actually lives in real life.",
+      artboards: [
+        { id: "m1", label: "M1 · cockpit · GREEN morning",      w: 460, h: 920, render: () => <Mobile_Cockpit_Green /> },
+        { id: "m2", label: "M2 · cockpit · WATCHING (mid-day)", w: 460, h: 920, render: () => <Mobile_Cockpit_Watching /> },
+        { id: "m3", label: "M3 · cockpit · RED (skip)",         w: 460, h: 920, render: () => <Mobile_Cockpit_Red /> },
+        { id: "m4", label: "M4 · lock-screen notifications",    w: 460, h: 920, render: () => <Mobile_Notifications /> },
+        { id: "m5", label: "M5 · notif tapped → verdict detail",w: 460, h: 920, render: () => <Mobile_NotifDetail /> },
+      ],
+    },
+    {
+      id: "onboarding",
+      title: "Onboarding · 3 directions",
+      sub: "Conversational Q&A · warmer voice · same wireframe aesthetic. Welcome screen shared across all three.",
+      artboards: [
+        { id: "o-welcome", label: "Welcome · shared starting screen",  w: 920,  h: 620, render: () => <Onboard_Welcome /> },
+        { id: "o1",        label: "O1 · transcript · chat log",         w: 780,  h: 780, render: () => <Onboard_Transcript /> },
+        { id: "o2",        label: "O2 · stage · one question per screen",w:1080, h: 720, render: () => <Onboard_Stage /> },
+        { id: "o3",        label: "O3 · split · profile assembles live", w:1080, h: 720, render: () => <Onboard_Split /> },
+      ],
+    },
+    {
+      id: "history-v2",
+      title: "H1 v2 · expand + cohort sidebar",
+      sub: "Click any row to expand. Filter pills update the right rail in place. The ledger becomes a workspace.",
+      artboards: [
+        { id: "h1-v2", label: "H1 v2 · ledger as workspace", w: 1280, h: 920, render: () => <History_Ledger_V2 /> },
+      ],
+    },
+    {
+      id: "history",
+      title: "History journal · 3 directions",
+      sub: "Where the learning loop actually lives. Three takes on how the verdict-band DNA scales to a list.",
+      artboards: [
+        { id: "h-ledger",   label: "H1 · ledger (dense rows)",          w: 1080, h: 680, render: () => <History_Ledger /> },
+        { id: "h-cards",    label: "H2 · verdict-band cards",            w: 1080, h: 780, render: () => <History_Cards /> },
+        { id: "h-timeline", label: "H3 · calendar + cohort patterns",    w: 1080, h: 780, render: () => <History_Timeline /> },
+      ],
+    },
+    {
+      id: "w1-watching",
+      title: "W1 · watching mode + crossover",
+      sub: "E2 wired in as a 4th state of the canonical cockpit. Plus the live transition when threshold is hit.",
+      artboards: [
+        { id: "w1-watch",     label: "W1 · watching · approaching threshold", w: 920, h: 620, render: () => <V2_Watching showTrack2={t.showTrack2} /> },
+        { id: "w1-crossover", label: "watching → ready · auto-looping",        w: 920, h: 680, render: () => <V2_Crossover showTrack2={t.showTrack2} /> },
+        { id: "w1-cross-1",   label: "t-0 · approaching",                       w: 920, h: 620, render: () => <V2_Crossover showTrack2={t.showTrack2} frame={0} /> },
+        { id: "w1-cross-2",   label: "t+0.4s · crossing flash",                  w: 920, h: 620, render: () => <V2_Crossover showTrack2={t.showTrack2} frame={1} /> },
+        { id: "w1-cross-3",   label: "t+1.2s · resolved · TAKE THE TRADE",       w: 920, h: 620, render: () => <V2_Crossover showTrack2={t.showTrack2} frame={2} /> },
+      ],
+    },
+    {
+      id: "empty",
+      title: "W1 · no-signal states · 3 treatments",
+      sub: "What the cockpit shows when there's no setup today. Same DNA — verdict band reframed.",
+      artboards: [
+        { id: "e-quiet",   label: "E1 · quiet (no setup)",             w: 920, h: 580, render: () => <E_Quiet showTrack2={t.showTrack2} /> },
+        { id: "e-watch",   label: "E2 · watch (approaching threshold)", w: 920, h: 620, render: () => <E_Watch showTrack2={t.showTrack2} /> },
+        { id: "e-reflect", label: "E3 · reflect (use the time)",         w: 920, h: 620, render: () => <E_Reflect showTrack2={t.showTrack2} /> },
+      ],
+    },
+    {
+      id: "w1-mobile",
+      title: "W1 · mobile · push tapped",
+      sub: "Verdict band carries to phone — same DNA, scaled for thumb.",
+      artboards: [
+        { id: "m-green",  label: "green",  w: 340, h: 680, render: () => <W1Mobile signal="green" /> },
+        { id: "m-yellow", label: "yellow", w: 340, h: 680, render: () => <W1Mobile signal="yellow" /> },
+        { id: "m-red",    label: "red",    w: 340, h: 680, render: () => <W1Mobile signal="red" /> },
+      ],
+    },
+    {
+      id: "t2-conflict",
+      title: "Track 2 conflict · 3 treatments",
+      sub: "Track 1 says GREEN. Track 2 sees FED in 22m + CPI tomorrow. Three ways the verdict band handles disagreement.",
+      artboards: [
+        { id: "c1", label: "C1 · warn band (verdict + caution stripe)", w: 920, h: 620, render: () => <T2_WarnBand showTrack2={t.showTrack2} /> },
+        { id: "c2", label: "C2 · split verdict (track 1 vs track 2)",   w: 920, h: 620, render: () => <T2_SplitVerdict showTrack2={t.showTrack2} /> },
+        { id: "c3", label: "C3 · contested (track 2 overrides)",         w: 920, h: 620, render: () => <T2_Contested showTrack2={t.showTrack2} /> },
+      ],
+    },
+    {
+      id: "v2-deep",
+      title: "W1 · canonical cockpit + sub-variants",
+      sub: "W1 with optional C1 caution stripe (toggle Track 2 hot). Other framing variants below.",
+      artboards: [
+        { id: "w1-canonical", label: "W1 · canonical · track 2 quiet",  w: 920, h: 620, render: () => <V2_Original signal={t.exampleSignal} showTrack2={t.showTrack2} track2Hot={false} /> },
+        { id: "w1-hot-ref",   label: "W1 · always-hot reference",        w: 920, h: 680, render: () => <V2_Original signal={t.exampleSignal} showTrack2={t.showTrack2} track2Hot={true} /> },
+        { id: "w2",           label: "W2 · corner tab",                   w: 920, h: 620, render: () => <V2_CornerTab signal={t.exampleSignal} showTrack2={t.showTrack2} /> },
+        { id: "w3",           label: "W3 · stamped",                       w: 920, h: 620, render: () => <V2_Stamped signal={t.exampleSignal} showTrack2={t.showTrack2} /> },
+        { id: "w4",           label: "W4 · card on card",                   w: 920, h: 620, render: () => <V2_CardOnCard signal={t.exampleSignal} showTrack2={t.showTrack2} /> },
+        { id: "w5",           label: "W5 · inset rule",                     w: 920, h: 620, render: () => <V2_InsetRule signal={t.exampleSignal} showTrack2={t.showTrack2} /> },
+      ],
+    },
+    {
+      id: "a1-deep",
+      title: "A1 · verdict-first · 5 treatments",
+      sub: "Same DNA — signal-tinted bg + huge verdict. Five intensities of how loud, how minimal, how the tint is expressed.",
+      artboards: [
+        { id: "v1", label: "V1 · full bleed (original)",  w: 920, h: 620, render: () => <A1_FullBleed signal={t.exampleSignal} showTrack2={t.showTrack2} /> },
+        { id: "v2", label: "V2 · tinted panel",            w: 920, h: 620, render: () => <A1_TintedPanel signal={t.exampleSignal} showTrack2={t.showTrack2} /> },
+        { id: "v3", label: "V3 · side stripe (minimal)",    w: 920, h: 620, render: () => <A1_SideStripe signal={t.exampleSignal} showTrack2={t.showTrack2} /> },
+        { id: "v4", label: "V4 · billboard (extreme)",       w: 920, h: 620, render: () => <A1_Billboard signal={t.exampleSignal} showTrack2={t.showTrack2} /> },
+        { id: "v5", label: "V5 · split · verdict + receipt",  w: 920, h: 620, render: () => <A1_Split signal={t.exampleSignal} showTrack2={t.showTrack2} /> },
+      ],
+    },
+    {
+      id: "cockpit-hero",
+      title: "A · Cockpit · other hero treatments",
+      sub: "For comparison — dial cluster and narrative directions.",
+      artboards: [
+        { id: "a1",       label: "A1 · verdict-first (orig)", w: 920, h: 620, render: () => <CockpitHeroVerdict signal={t.exampleSignal} showTrack2={t.showTrack2} /> },
+        { id: "a2",       label: "A2 · dial cluster",          w: 920, h: 620, render: () => <CockpitHeroDials signal={t.exampleSignal} showTrack2={t.showTrack2} /> },
+        { id: "a3",       label: "A3 · narrative",              w: 920, h: 620, render: () => <CockpitHeroNarrative signal={t.exampleSignal} showTrack2={t.showTrack2} /> },
+        { id: "original", label: "original · for reference",     w: 920, h: 620, render: () => <CockpitDesktop signal={t.exampleSignal} showTrack2={t.showTrack2} /> },
+      ],
+    },
+    {
+      id: "cockpit-flow",
+      title: "A · Cockpit · the rest of the flow",
+      sub: "Stage trade → trade is live → trade closes → learning loop updates the next prediction",
+      artboards: [
+        { id: "stage",    label: "stage trade · strike + sizing + exits", w: 1000, h: 700, render: () => <CockpitStage signal={t.exampleSignal} /> },
+        { id: "closed",   label: "closed trade · learning loop",            w: 1000, h: 680, render: () => <CockpitClosed /> },
+        { id: "mobile",   label: "mobile · push alert",                      w:  340, h: 620, render: () => <CockpitMobile signal={t.exampleSignal} /> },
+        { id: "backtest", label: "backtest · one at a time",                  w:  780, h: 520, render: () => <CockpitBacktest /> },
+      ],
+    },
+    {
+      id: "self-managed",
+      title: "Self-managed execution · 3 screens",
+      sub: "Copy-paste ticket → live position with exit-ladder → captures fills + journal on close.",
+      artboards: [
+        { id: "sm-ticket", label: "1 · stage ticket · copy + paste",   w: 1100, h: 760, render: () => <SelfManagedTicket signal={t.exampleSignal} /> },
+        { id: "sm-live",   label: "2 · live position · exit-ladder",    w: 1100, h: 760, render: () => <SelfManagedLive /> },
+        { id: "sm-closed", label: "3 · closed · self-logged + journal", w: 1100, h: 780, render: () => <SelfManagedClosed /> },
+      ],
+    },
+    {
+      id: "settings",
+      title: "Settings · overrides",
+      sub: "Indices watched, sizing, override rules (the C1 source), alerts, quiet hours.",
+      artboards: [
+        { id: "settings", label: "settings · full screen", w: 1180, h: 920, render: () => <SettingsScreen /> },
+      ],
+    },
+    {
+      id: "ledger",
+      title: "B · Ledger",
+      sub: "Data-first · dense · every setup as a row · scannable like a trader's logbook",
+      artboards: [
+        { id: "ledger-desktop",  label: "desktop · live ledger",         w: 1100, h: 760, render: () => <LedgerDesktop showTrack2={t.showTrack2} /> },
+        { id: "ledger-mobile",   label: "mobile · scannable list",        w:  340, h: 620, render: () => <LedgerMobile /> },
+        { id: "ledger-backtest", label: "backtest · cohort filters",       w:  920, h: 620, render: () => <LedgerBacktest /> },
+      ],
+    },
+    {
+      id: "weather",
+      title: "C · Weather Station",
+      sub: "Novel metaphor · pressure timeline · signals as fronts moving across the horizon",
+      artboards: [
+        { id: "weather-desktop",  label: "desktop · forecast",      w: 920, h: 780, render: () => <WeatherDesktop signal={t.exampleSignal} showTrack2={t.showTrack2} /> },
+        { id: "weather-mobile",   label: "mobile · today's forecast",w: 340, h: 580, render: () => <WeatherMobile signal={t.exampleSignal} /> },
+        { id: "weather-backtest", label: "backtest · 10y climate",    w: 920, h: 580, render: () => <WeatherBacktest /> },
+      ],
+    },
+  ];
+
+  // ---- Brief content (mirrors original) ----
+  function Brief() {
+    return (
+      <div className="wf" style={{ padding: 28 }}>
+        <div className="mono" style={{ fontSize: 10, color: "var(--ink-soft)", textTransform: "uppercase", letterSpacing: "0.1em" }}>read me first</div>
+        <div style={{ fontSize: 28, fontWeight: 700, lineHeight: 1.1, marginTop: 6 }}>Zero Day Index · 3 wireframe directions</div>
+        <div className="rule-dash" style={{ margin: "14px 0" }} />
+        <div style={{ fontSize: 14, lineHeight: 1.55 }}>
+          <p style={{ marginTop: 0 }}>
+            Solo trader, one connected system across <b>desktop / mobile / backtest</b>.
+            Track 1 (signals) leads. Track 2 (Fed / IV / news / earnings) sits supporting — never overrides.
+          </p>
+          <p style={{ marginTop: 0 }}>
+            <b>Now focused on direction A — Cockpit.</b> Three sub-variants of the hero card, plus the rest of the flow:
+            stage trade, closed trade + learning loop, mobile alert, backtest. Ledger and Weather Station still live below for comparison.
+          </p>
+          <div style={{ display: "grid", gridTemplateColumns: "60px 1fr", rowGap: 8, columnGap: 10, marginTop: 10 }}>
+            <div className="mono" style={{ fontWeight: 700, fontSize: 12 }}>A1</div>
+            <div><b>Verdict-first</b> — bg tinted by signal, 84pt verdict, can read across the room.</div>
+            <div className="mono" style={{ fontWeight: 700, fontSize: 12 }}>A2</div>
+            <div><b>Dial cluster</b> — three big gauges with threshold bands carry the story.</div>
+            <div className="mono" style={{ fontWeight: 700, fontSize: 12 }}>A3</div>
+            <div><b>Narrative</b> — reads like a sentence. Verdict at the bottom, after the reasoning.</div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // ---- Page renderer ----
+  function Page({ artboard, sectionTitle }) {
+    return (
+      <div className="page">
+        <div className="page-header">
+          <div className="label">{artboard.label}</div>
+          <div className="section-tag">{sectionTitle}</div>
+        </div>
+        <div className="artboard-stage">
+          <div
+            className="artboard-frame"
+            style={{ width: artboard.w, height: artboard.h }}
+          >
+            <div data-theme={t.dark ? "dark" : "light"} style={{ width: "100%", height: "100%" }}>
+              {artboard.render()}
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  function SectionDivider({ section, idx }) {
+    return (
+      <div className="section-head">
+        <div className="num">Section {String(idx).padStart(2, "0")}</div>
+        <h2>{section.title}</h2>
+        {section.sub ? <div className="sub">{section.sub}</div> : null}
+      </div>
+    );
+  }
+
+  function Cover({ sections }) {
+    const totalArtboards = sections.reduce((n, s) => n + s.artboards.length, 0);
+    return (
+      <div className="cover">
+        <div className="kicker">Wireframes · April 2026</div>
+        <h1>Zero Day Index Strategy</h1>
+        <h1 style={{ fontSize: 24, color: "var(--ink-soft, #555)", fontWeight: 400, fontStyle: "italic", marginTop: 4 }}>
+          Solo-trader workbench · {sections.length} sections · {totalArtboards} artboards
+        </h1>
+        <div className="lede">
+          Three design directions — Cockpit, Ledger, Weather Station — explored across desktop, mobile and backtest.
+          Track 1 (pattern-match signal) leads. Track 2 (Fed / IV / news / earnings) sits supporting.
+          B&amp;W base + signal accents only.
+        </div>
+        <hr />
+        <div className="kicker">contents</div>
+        <div className="toc">
+          {sections.map((s, i) => (
+            <div className="toc-item" key={s.id}>
+              <span className="id">{String(i + 1).padStart(2, "0")}</span>
+              {s.title}
+              <span style={{ color: "var(--ink-soft, #888)", marginLeft: 6 }}>· {s.artboards.length}</span>
+            </div>
+          ))}
+        </div>
+        <div className="meta">
+          companion to BRIEF.md · architecture intent
+        </div>
+      </div>
+    );
+  }
+
+  function App() {
+    const pages = [];
+    pages.push(<Cover key="cover" sections={SECTIONS} />);
+    SECTIONS.forEach((sec, i) => {
+      pages.push(<SectionDivider key={`sd-${sec.id}`} section={sec} idx={i + 1} />);
+      sec.artboards.forEach((ab) => {
+        pages.push(<Page key={`${sec.id}-${ab.id}`} artboard={ab} sectionTitle={sec.title} />);
+      });
+    });
+    return <div className="print-shell">{pages}</div>;
+  }
+
+  ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+
+  // Hide the loading splash once everything is mounted + fonts ready, then auto-print.
+  Promise.all([
+    document.fonts ? document.fonts.ready : Promise.resolve(),
+    new Promise(r => setTimeout(r, 1200)),  // let Babel-compiled artboards mount
+  ]).then(() => {
+    const el = document.getElementById("loading");
+    if (el) el.classList.add("hidden");
+    window.__printReady = true;
+    setTimeout(() => window.print(), 500);
+  });
+</script>
+</body>
+</html>

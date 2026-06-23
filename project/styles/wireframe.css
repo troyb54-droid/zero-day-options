@@ -1,0 +1,227 @@
+/* Shared wireframe vocabulary — sketchy, b&w + signal accents only */
+
+:root {
+  --ink: #1a1a1a;
+  --ink-soft: #4a4a4a;
+  --ink-faint: #8a8a8a;
+  --ink-ghost: #c8c4bc;
+  --paper: #fafaf7;
+  --paper-2: #f3f1ea;
+  --paper-3: #ebe8df;
+  --rule: #1a1a1a;
+
+  /* Signal accents — only colors used */
+  --green: #2f7d32;
+  --green-bg: #d6ebd5;
+  --yellow: #b58900;
+  --yellow-bg: #f1e6b8;
+  --red: #b3261e;
+  --red-bg: #f0d4d2;
+}
+
+[data-theme="dark"] {
+  --ink: #f0ede5;
+  --ink-soft: #b8b3a7;
+  --ink-faint: #807a6e;
+  --ink-ghost: #3a362e;
+  --paper: #181714;
+  --paper-2: #221f1a;
+  --paper-3: #2a261f;
+  --rule: #f0ede5;
+
+  --green: #6fb86d;
+  --green-bg: #1f3a1f;
+  --yellow: #d4a82a;
+  --yellow-bg: #3a3215;
+  --red: #e57168;
+  --red-bg: #3d211e;
+}
+
+.wf {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--wf-font-sans, "Kalam", "Caveat", "Comic Sans MS", "Marker Felt", cursive);
+  font-size: calc(14px * var(--wf-scale, 1));
+  width: 100%;
+  height: 100%;
+  position: relative;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.wf, .wf * {
+  box-sizing: border-box;
+}
+
+.wf .mono {
+  font-family: var(--wf-font-mono, "JetBrains Mono", "IBM Plex Mono", ui-monospace, Menlo, monospace);
+  font-weight: 400;
+}
+
+.wf .sans {
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+/* Sketchy strokes */
+.wf .stroke { border: 1.5px solid var(--rule); }
+.wf .stroke-2 { border: 2px solid var(--rule); }
+.wf .stroke-dash { border: 1.5px dashed var(--rule); }
+.wf .stroke-thick { border: 2.5px solid var(--rule); }
+
+.wf .rule { background: var(--rule); height: 1.5px; width: 100%; }
+.wf .rule-dash {
+  height: 0;
+  border-top: 1.5px dashed var(--rule);
+}
+
+/* Hand-drawn boxes get a tiny rotation feel via offset shadow */
+.wf .sketch-box {
+  border: 1.5px solid var(--rule);
+  background: var(--paper);
+  position: relative;
+}
+.wf .sketch-box::after {
+  content: "";
+  position: absolute;
+  inset: 3px -3px -3px 3px;
+  border: 1.5px solid var(--rule);
+  z-index: -1;
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+/* Signal pills */
+.wf .pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px;
+  border: 1.5px solid var(--rule);
+  border-radius: 999px;
+  font-size: 13px;
+  background: var(--paper);
+}
+
+.wf .pill-green { background: var(--green-bg); border-color: var(--green); color: var(--green); }
+.wf .pill-yellow { background: var(--yellow-bg); border-color: var(--yellow); color: var(--yellow); }
+.wf .pill-red { background: var(--red-bg); border-color: var(--red); color: var(--red); }
+
+.wf .dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  display: inline-block;
+  border: 1.5px solid var(--rule);
+}
+.wf .dot-green { background: var(--green); border-color: var(--green); }
+.wf .dot-yellow { background: var(--yellow); border-color: var(--yellow); }
+.wf .dot-red { background: var(--red); border-color: var(--red); }
+
+/* Image / chart placeholder — diagonal stripe pattern */
+.wf .placeholder {
+  background:
+    repeating-linear-gradient(
+      45deg,
+      transparent 0,
+      transparent 6px,
+      var(--ink-ghost) 6px,
+      var(--ink-ghost) 7px
+    );
+  border: 1.5px dashed var(--rule);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-soft);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.wf .scribble {
+  background:
+    repeating-linear-gradient(
+      -8deg,
+      transparent 0 4px,
+      var(--ink) 4px 5px,
+      transparent 5px 9px
+    );
+  opacity: 0.55;
+}
+
+/* Underline w/ wavy effect using svg-ish dashed */
+.wf .h-uline {
+  border-bottom: 2px solid var(--rule);
+  padding-bottom: 2px;
+}
+
+/* Tab chips */
+.wf .tab {
+  padding: 6px 12px;
+  border: 1.5px solid var(--rule);
+  border-bottom: none;
+  background: var(--paper-2);
+  font-size: 13px;
+  cursor: pointer;
+}
+.wf .tab[data-active="1"] {
+  background: var(--paper);
+  font-weight: 600;
+}
+
+/* Tiny chart strokes — sparkline */
+.wf .spark {
+  stroke: var(--ink);
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Hand-arrow */
+.wf .annotation {
+  font-family: "Kalam", "Caveat", cursive;
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+
+.wf-screen-label {
+  position: absolute;
+  top: -22px;
+  left: 0;
+  font-family: "Kalam", cursive;
+  font-size: 13px;
+  color: rgba(0,0,0,0.5);
+}
+
+/* Phone frame inside artboard */
+.wf .phone {
+  width: 280px;
+  margin: 16px auto;
+  border: 2px solid var(--rule);
+  border-radius: 28px;
+  padding: 18px 12px 14px;
+  background: var(--paper);
+  position: relative;
+}
+.wf .phone::before {
+  content: "";
+  position: absolute;
+  top: 6px; left: 50%;
+  transform: translateX(-50%);
+  width: 60px; height: 5px;
+  background: var(--rule);
+  border-radius: 3px;
+}
+
+button.wf-tab-btn, .wf-tab-btn {
+  border: 1.5px solid var(--rule);
+  background: var(--paper);
+  color: var(--ink);
+  padding: 6px 14px;
+  font-family: "Kalam", cursive;
+  font-size: 14px;
+  cursor: pointer;
+}
+.wf-tab-btn[data-active="1"] {
+  background: var(--ink);
+  color: var(--paper);
+}
